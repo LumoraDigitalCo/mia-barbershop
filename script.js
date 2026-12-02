@@ -33,4 +33,4 @@ if (toggle && nav) {
 }
 
 const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
+if (year) year.textContent = new Date().getFullYear(); if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const cards = document.querySelectorAll('.cut-card'); const reveal = new IntersectionObserver((entries, observer) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; observer.unobserve(entry.target); } }); }, { threshold: 0.12 }); cards.forEach(card => { card.style.animation = 'none'; card.style.opacity = '0'; card.style.transform = 'translateY(18px)'; card.style.transition = 'opacity .65s ease, transform .65s ease'; reveal.observe(card); }); }
