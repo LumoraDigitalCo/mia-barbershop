@@ -1,22 +1,22 @@
 # M.I.A. Barbershop website
 
-A standalone static site built with HTML, CSS, and vanilla JavaScript. No build step, framework, CDN, or tracking. It works directly from `index.html` and can be published on any static host.
+Standalone static site using HTML, CSS, and vanilla JavaScript. No build step, framework, CDN, or tracking. `index.html` also works when opened directly as a file.
 
-## Publish with GitHub Pages
+## Publish on GitHub Pages
 
 1. Create a GitHub repository and add `index.html`, `styles.css`, `script.js`, and this `README.md` to its root.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select the `main` branch and `/ (root)`, then save.
-4. Wait for the Pages deployment to finish. The site will be available at the URL shown in the Pages settings.
+2. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose the `main` branch and `/ (root)`, then save.
+3. When deployment finishes, use the published URL shown on the Pages settings screen.
 
 ## Custom domain
 
-1. Add the domain in **Settings → Pages → Custom domain** and save. GitHub will provide the DNS guidance for the selected domain.
-2. At the domain's DNS provider, point the domain to GitHub Pages: for an apex/root domain, add the GitHub Pages `A` records; for a subdomain such as `www`, add a `CNAME` to the repository's GitHub Pages hostname. Use the exact current record values from GitHub's Pages documentation/settings.
-3. Allow DNS to propagate, then enable **Enforce HTTPS** in Pages settings when it becomes available.
+1. Add the domain under **Settings → Pages → Custom domain**.
+2. At your DNS provider, use the exact GitHub Pages DNS record values for an apex domain (`A` records) or subdomain (`CNAME`). GitHub's Pages documentation/settings lists the current values.
+3. After DNS propagates, enable **Enforce HTTPS** in Pages settings when available.
 
-## Edit business details
+## Owner editing guide
 
-- **Hours:** Edit the three rows inside `.hours-list` in `index.html`. There is an owner-edit comment directly above them. The Saturday row currently uses 9:00am–6:00pm.
-- **Prices:** Edit the service cards in the `#services` section of `index.html`. Prices are identified on the page as individual barber rates that may vary by barber.
-- Address, phone, booking URL, barbers, and business details are also in `index.html`.
+- **Hours:** In `index.html`, edit the `.hours-list` rows; the owner-edit comment directly above identifies the location. The matching structured-data hours are in the `application/ld+json` block near the top and should be updated too.
+- **Prices:** Edit the grouped `.service-row` entries in `#services`. Every listed price is labeled as a per-barber rate.
+- **Fresh Cuts photos:** In `#gallery`, replace each `.cut-photo` background with a relative-path image or add an `<img>` with descriptive `alt` text. The exact gallery edit-point comment sits directly above the cards. Keep filenames and paths relative (for example, `images/cut-one.jpg`) so the page works on file and static hosting.
+- Address, phone, booking URL, barber names, rating, and review text are in `index.html`.
