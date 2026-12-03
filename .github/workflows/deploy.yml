@@ -1,53 +1,55 @@
 name: Build and deploy to GitHub Pages
 
-on:
+'on':
   push:
-      branches: [main]
-        workflow_dispatch:
+    branches:
+      - main
+  workflow_dispatch:
 
-        permissions:
-          contents: read
-            pages: write
-              id-token: write
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-              concurrency:
-                group: pages
-                  cancel-in-progress: true
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
-                  jobs:
-                    build:
-                        runs-on: ubuntu-latest
-                            steps:
-                                  - name: Checkout
-                                          uses: actions/checkout@v4
-                                                - name: Setup Node.js
-                                                        uses: actions/setup-node@v4
-                                                                with:
-                                                                          node-version: 20
-                                                                                - name: Extract project archive
-                                                                                        run: |
-                                                                                                  test -f build-mia-barbershop-website.zip || { echo "Missing build-mia-barbershop-website.zip at repository root"; exit 1; }
-                                                                                                            unzip -q build-mia-barbershop-website.zip
-                                                                                                                      test -f build-mia-barbershop-website/package.json
-                                                                                                                            - name: Install dependencies
-                                                                                                                                    run: npm ci
-                                                                                                                                            working-directory: build-mia-barbershop-website
-                                                                                                                                                  - name: Build Vite site
-                                                                                                                                                          run: npm run build
-                                                                                                                                                                  working-directory: build-mia-barbershop-website
-                                                                                                                                                                        - name: Upload Pages artifact
-                                                                                                                                                                                uses: actions/upload-pages-artifact@v3
-                                                                                                                                                                                        with:
-                                                                                                                                                                                                  path: build-mia-barbershop-website/dist
-                                                                                                                                                                                                  
-                                                                                                                                                                                                    deploy:
-                                                                                                                                                                                                        environment:
-                                                                                                                                                                                                              name: github-pages
-                                                                                                                                                                                                                    url: ${{ steps.deployment.outputs.page_url }}
-                                                                                                                                                                                                                        runs-on: ubuntu-latest
-                                                                                                                                                                                                                            needs: build
-                                                                                                                                                                                                                                steps:
-                                                                                                                                                                                                                                      - name: Deploy to GitHub Pages
-                                                                                                                                                                                                                                              id: deployment
-                                                                                                                                                                                                                                                      uses: actions/deploy-pages@v4
-                                                                                                                                                                                                                                                      
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract project archive
+        run: |
+          test -f build-mia-barbershop-website.zip || { echo "Missing build-mia-barbershop-website.zip at repository root"; exit 1; }
+          unzip -q build-mia-barbershop-website.zip
+          test -f build-mia-barbershop-website/package.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: build-mia-barbershop-website
+      - name: Build Vite site
+        run: npm run build
+        working-directory: build-mia-barbershop-website
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build-mia-barbershop-website/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
