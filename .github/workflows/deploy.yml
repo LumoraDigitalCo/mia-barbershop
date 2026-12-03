@@ -28,7 +28,7 @@ jobs:
       - name: Extract project archive
         run: |
           test -f build-mia-barbershop-website.zip || { echo "Missing build-mia-barbershop-website.zip at repository root"; exit 1; }
-          unzip -q build-mia-barbershop-website.zip
+          unzip -oq build-mia-barbershop-website.zip
           test -f build-mia-barbershop-website/package.json
       - name: Install dependencies
         run: npm ci
